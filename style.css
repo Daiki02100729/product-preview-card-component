@@ -1,0 +1,147 @@
+@charset "utf-8";
+
+:root {
+  --dark-cyan: hsl(158, 36%, 37%);
+  --cream: hsl(30, 38%, 92%);
+  --very-dark-blue: hsl(212, 21%, 14%);
+  --dark-grayish-blue: hsl(228, 12%, 48%);
+  --white: hsl(0, 0%, 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+p,
+h1 {
+  margin: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  background: var(--cream);
+  color: var(--dark-grayish-blue);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 350px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.card__content {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.category {
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: 0.75rem;
+}
+
+.title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--very-dark-blue);
+  line-height: 1.2;
+}
+
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* 価格 */
+.price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.price .current {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  color: var(--dark-cyan);
+}
+
+.price .old {
+  font-size: 0.9rem;
+  text-decoration: line-through;
+}
+
+.btn {
+  background: var(--dark-cyan);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.btn:hover {
+  background: hsl(158, 36%, 27%);
+}
+
+@media (min-width: 600px) {
+  .card {
+    display: flex;
+    flex-direction: row;
+    max-width: 600px;
+  }
+
+  .card__image {
+    flex: 1 1 50%;
+    display: grid;
+  }
+
+  .card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card__content {
+    flex: 1 1 50%;
+    padding: 32px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+}
